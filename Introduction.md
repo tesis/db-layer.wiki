@@ -1,5 +1,3 @@
-Welcome to the db-layer wiki!
-# Introduction
 
 Welcome to the Tesis DBLayer, containing sql-generator, mysqli and pdo layer!
 
