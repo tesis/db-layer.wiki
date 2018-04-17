@@ -95,4 +95,98 @@ run the command bellow and you'll be guided through the process
 
 ```shell
 php vendor/tesis/db-layer/generator
+
+// Examples of mapper files for databas with 2 tables: users, user_data
+// mapper .json file
+{
+    "meta": {
+        "generated": "2018-04-16 11:39:08",
+        "database": "test_db"
+    },
+    "tables": {
+        "user_data": {
+            "fields": [
+                "id",
+                "user_id",
+                "cat_name",
+                "dog_name"
+            ],
+            "null": [],
+            "PK": "id",
+            "AI": "id"
+        },
+        "users": {
+            "fields": [
+                "uid",
+                "name",
+                "email",
+                "phone",
+                "password",
+                "address",
+                "city",
+                "created"
+            ],
+            "null": [],
+            "PK": "uid",
+            "AI": "uid"
+        }
+    }
+}
+
+// mapper .php file:
+<?php // File: mappers/dbTablesMapper.php
+// Database `test_db` tables generated: 04/16/2018 08:47:47
+
+return $tables = [
+    "user_data"=> [
+        "fields"=> [
+            "id",
+            "user_id",
+            "cat_name",
+            "dog_name"
+        ],
+        "null"=> [],
+        "PK"=> "id",
+        "AI"=> "id"
+    ],
+    "users"=> [
+        "fields"=> [
+            "uid",
+            "name",
+            "email",
+            "phone",
+            "password",
+            "address",
+            "city",
+            "created"
+        ],
+        "null"=> [],
+        "PK"=> "uid",
+        "AI"=> "uid"
+    ]
+];
+
+// mapper .ini file
+;File: mappers/dbTablesMapper.ini
+;Database `test_db` tables generated: 04/10/2018 19:07:32
+
+[user_data]
+field[] = "id"
+field[] = "user_id"
+field[] = "cat_name"
+field[] = "dog_name"
+PK = "id"
+AI = "id"
+
+[users]
+field[] = "uid"
+field[] = "name"
+field[] = "email"
+field[] = "phone"
+field[] = "password"
+field[] = "address"
+field[] = "city"
+field[] = "created"
+PK = "uid"
+AI = "uid"
 ```
